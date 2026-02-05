@@ -724,7 +724,6 @@ nav.scrolled {
     align-items: baseline;
     gap: 30px;
     margin-bottom: 100px;
-    opacity: 0;
 }
 
 .section-number {
@@ -770,7 +769,6 @@ nav.scrolled {
     gap: 40px;
     padding: 60px 0;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
-    opacity: 0;
 }
 
 .project-number {
@@ -968,12 +966,42 @@ nav.scrolled {
     background: var(--bg-secondary);
     border-radius: 10px;
     border-left: 3px solid var(--accent);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.stat-box::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(0, 255, 136, 0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.stat-box:hover::before {
+    opacity: 1;
+    animation: rotate 3s linear infinite;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 .stat-icon {
     font-size: 28px;
     color: var(--accent);
     margin-bottom: 15px;
+    transition: all 0.3s ease;
 }
 
 .stat-icon i {
@@ -985,6 +1013,7 @@ nav.scrolled {
     font-weight: 700;
     color: var(--accent);
     margin-bottom: 10px;
+    transition: all 0.3s ease;
 }
 
 .stat-label {
@@ -992,35 +1021,6 @@ nav.scrolled {
     color: var(--text-secondary);
     text-transform: uppercase;
     letter-spacing: 2px;
-}
-
-
-/* Responsive - About Section */
-
-@media (max-width: 1024px) {
-    .about-content {
-        grid-template-columns: 1fr;
-        gap: 50px;
-    }
-    .about-stats {
-        min-height: auto !important;
-    }
-    .stat-box {
-        width: 100% !important;
-        display: block !important;
-    }
-}
-
-@media (max-width: 768px) {
-    .about-stats {
-        gap: 30px !important;
-    }
-    .stat-box {
-        padding: 30px 25px !important;
-    }
-    .stat-value {
-        font-size: 42px !important;
-    }
 }
 
 
@@ -1035,7 +1035,6 @@ nav.scrolled {
     padding: 50px 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     transition: all 0.3s ease;
-    opacity: 0;
 }
 
 .skill-item:hover {
@@ -1354,7 +1353,7 @@ footer {
 }
 
 
-/* Responsive */
+/* Responsive - UPDATED FOR MOBILE */
 
 @media (max-width: 1024px) {
     .project-content,
@@ -1380,12 +1379,16 @@ footer {
     }
 }
 
+
+/* MOBILE - IMPROVED SPACING */
+
 @media (max-width: 768px) {
+    /* Reduce padding for all sections */
     nav {
-        padding: 20px 30px;
+        padding: 15px 20px;
     }
     nav.scrolled {
-        padding: 15px 30px;
+        padding: 12px 20px;
     }
     .nav-links {
         display: none;
@@ -1393,22 +1396,82 @@ footer {
     .mobile-menu-toggle {
         display: flex;
     }
-    .hero,
+    /* HERO SECTION - Reduce spacing */
+    .hero {
+        padding: 80px 20px 40px 20px;
+        min-height: 90vh;
+    }
+    .hero-title {
+        letter-spacing: -3px;
+        margin-bottom: 20px;
+    }
+    .hero-subtitle {
+        font-size: 14px;
+        margin-top: 20px;
+    }
+    .scroll-indicator {
+        left: 20px;
+        bottom: 30px;
+    }
+    /* ALL SECTIONS - Reduce padding */
     .works,
     .about,
     .skills,
     .contact {
-        padding: 80px 30px;
+        padding: 60px 20px;
     }
-    .hero-title {
-        letter-spacing: -3px;
+    /* Section headers - Less margin */
+    .section-header {
+        margin-bottom: 40px;
     }
-    .scroll-indicator {
-        left: 30px;
+    .section-title {
+        font-size: clamp(32px, 10vw, 60px);
+    }
+    /* PROJECTS - Tighter spacing */
+    .projects-container {
+        gap: 50px;
     }
     .project-item {
         grid-template-columns: 1fr;
         gap: 20px;
+        padding: 30px 0;
+    }
+    .project-content {
+        gap: 30px;
+    }
+    .project-name {
+        font-size: 28px;
+        margin-bottom: 15px;
+    }
+    .project-desc {
+        font-size: 15px;
+        margin-bottom: 20px;
+    }
+    /* ABOUT SECTION - Less gap */
+    .about-content {
+        gap: 40px;
+    }
+    .about-intro {
+        font-size: 20px;
+        margin-bottom: 20px;
+    }
+    .about-text {
+        font-size: 15px;
+        margin-bottom: 20px;
+    }
+    .about-stats {
+        gap: 25px !important;
+    }
+    .stat-box {
+        padding: 25px 20px !important;
+        margin-bottom: 0 !important;
+    }
+    .stat-value {
+        font-size: 42px !important;
+    }
+    /* SKILLS SECTION - Less padding */
+    .skill-item {
+        padding: 35px 0;
     }
     .skill-icon-title i {
         font-size: 24px;
@@ -1416,142 +1479,91 @@ footer {
     .skill-name {
         font-size: 24px;
     }
-    .social-left i {
-        font-size: 20px;
-    }
-    .section-title {
-        font-size: clamp(32px, 10vw, 60px);
-    }
-    footer {
-        padding: 30px;
-    }
-    .footer-content {
-        flex-direction: column;
-        gap: 15px;
-        text-align: center;
-    }
-}
-
-@media (max-width: 480px) {
-    .hero-subtitle {
+    .skill-info {
         font-size: 14px;
+        padding-left: 0;
+        margin-bottom: 15px;
     }
-    .project-name {
-        font-size: 28px;
+    /* CONTACT SECTION - Less gap */
+    .contact-content {
+        gap: 40px;
     }
     .contact-heading {
         font-size: 28px;
+        margin-bottom: 20px;
     }
-    .about-intro {
+    .contact-text {
+        font-size: 16px;
+        margin-bottom: 40px;
+    }
+    .contact-methods {
+        gap: 25px;
+    }
+    .method-value {
         font-size: 20px;
     }
+    .social-item {
+        padding: 20px 20px;
+    }
+    .social-left i {
+        font-size: 20px;
+    }
+    .social-name {
+        font-size: 18px;
+    }
+    /* FOOTER - Less padding */
+    footer {
+        padding: 25px 20px;
+    }
+    .footer-content {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    .footer-left p,
+    .footer-right p {
+        font-size: 12px;
+    }
+}
+
+
+/* Extra small phones */
+
+@media (max-width: 480px) {
+    /* Even tighter spacing */
+    .hero,
+    .works,
+    .about,
+    .skills,
+    .contact {
+        padding: 50px 15px;
+    }
+    .section-header {
+        margin-bottom: 30px;
+    }
+    .projects-container {
+        gap: 40px;
+    }
+    .project-item {
+        padding: 25px 0;
+    }
+    .hero-title {
+        font-size: clamp(40px, 12vw, 80px);
+    }
+    .hero-subtitle {
+        font-size: 13px;
+        margin-top: 15px;
+    }
+    .project-name {
+        font-size: 24px;
+    }
+    .contact-heading {
+        font-size: 24px;
+    }
+    .about-intro {
+        font-size: 18px;
+    }
     .stat-value {
-        font-size: 42px;
+        font-size: 36px !important;
     }
-}
-
-
-/* EMERGENCY FIX - Force all stat boxes to show */
-
-.about-stats {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 30px !important;
-}
-
-.stat-box {
-    display: block !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    position: relative !important;
-    transform: none !important;
-}
-
-.stat-box:nth-child(1),
-.stat-box:nth-child(2),
-.stat-box:nth-child(3) {
-    display: block !important;
-    opacity: 1 !important;
-    margin-bottom: 30px !important;
-}
-
-.stat-value {
-    color: #00ff88 !important;
-    font-size: 56px !important;
-}
-
-.stat-label {
-    color: #ffffff !important;
-}
-
-
-/* FORCE FIX - Show all 3 stat boxes */
-
-.about-stats {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 40px !important;
-    min-height: 600px !important;
-}
-
-.stat-box:nth-child(1),
-.stat-box:nth-child(2),
-.stat-box:nth-child(3) {
-    display: block !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    position: relative !important;
-    margin-bottom: 20px !important;
-}
-
-
-/* Make sure third box is visible */
-
-.stat-box:last-child {
-    display: block !important;
-    opacity: 1 !important;
-    margin-bottom: 0 !important;
-}
-
-
-/* Enhanced stat box animations */
-
-.stat-box {
-    position: relative;
-    overflow: hidden;
-    transition: all 0.3s ease;
-}
-
-.stat-box::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle, rgba(0, 255, 136, 0.1) 0%, transparent 70%);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-}
-
-.stat-box:hover::before {
-    opacity: 1;
-    animation: rotate 3s linear infinite;
-}
-
-@keyframes rotate {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-.stat-value {
-    transition: all 0.3s ease;
-}
-
-.stat-icon {
-    transition: all 0.3s ease;
 }
