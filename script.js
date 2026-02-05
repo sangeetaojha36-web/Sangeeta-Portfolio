@@ -1,3 +1,12 @@
+// GSAP Animations
+gsap.registerPlugin(ScrollTrigger);
+
+// Set initial visibility for animated elements
+gsap.set('.project-item', { opacity: 1 });
+gsap.set('.skill-item', { opacity: 1 });
+gsap.set('.section-header', { opacity: 1 });
+
+
 // Custom Cursor
 const cursor = document.querySelector('.cursor');
 const cursorFollower = document.querySelector('.cursor-follower');
@@ -100,11 +109,6 @@ mobileNavLinks.forEach(link => {
 // GSAP Animations
 gsap.registerPlugin(ScrollTrigger);
 
-// Set initial visibility for elements
-gsap.set('.project-item', { opacity: 1 });
-gsap.set('.skill-item', { opacity: 1 });
-gsap.set('.section-header', { opacity: 1 });
-
 // Hero Animation - Enhanced
 const heroTimeline = gsap.timeline({ defaults: { ease: 'power4.out' } });
 
@@ -136,13 +140,12 @@ heroTimeline
         ease: 'elastic.out(1, 0.5)'
     }, '-=1');
 
-// Section Headers Animation - Simplified and Working
+// Section Headers Animation
 gsap.utils.toArray('.section-header').forEach(header => {
     gsap.from(header, {
         scrollTrigger: {
             trigger: header,
             start: 'top 85%',
-            end: 'top 60%',
             toggleActions: 'play none none reverse'
         },
         x: -100,
@@ -152,7 +155,6 @@ gsap.utils.toArray('.section-header').forEach(header => {
         onComplete: () => header.classList.add('active')
     });
 
-    // Animate section number separately
     gsap.from(header.querySelector('.section-number'), {
         scrollTrigger: {
             trigger: header,
@@ -166,14 +168,12 @@ gsap.utils.toArray('.section-header').forEach(header => {
     });
 });
 
-// Project Items Animation - FIXED VERSION
+// Project Items Animation
 gsap.utils.toArray('.project-item').forEach((item, index) => {
-    // Main container animation
     gsap.from(item, {
         scrollTrigger: {
             trigger: item,
             start: 'top 90%',
-            end: 'top 60%',
             toggleActions: 'play none none reverse'
         },
         y: 100,
@@ -182,7 +182,6 @@ gsap.utils.toArray('.project-item').forEach((item, index) => {
         ease: 'power3.out'
     });
 
-    // Project visual animation
     gsap.from(item.querySelector('.project-visual'), {
         scrollTrigger: {
             trigger: item,
@@ -197,7 +196,6 @@ gsap.utils.toArray('.project-item').forEach((item, index) => {
         ease: 'back.out(1.7)'
     });
 
-    // Project name animation
     gsap.from(item.querySelector('.project-name'), {
         scrollTrigger: {
             trigger: item,
@@ -211,7 +209,6 @@ gsap.utils.toArray('.project-item').forEach((item, index) => {
         ease: 'power2.out'
     });
 
-    // Project description animation
     gsap.from(item.querySelector('.project-desc'), {
         scrollTrigger: {
             trigger: item,
@@ -225,7 +222,6 @@ gsap.utils.toArray('.project-item').forEach((item, index) => {
         ease: 'power2.out'
     });
 
-    // Project tech tags animation
     gsap.from(item.querySelectorAll('.project-tech span'), {
         scrollTrigger: {
             trigger: item,
@@ -240,7 +236,6 @@ gsap.utils.toArray('.project-item').forEach((item, index) => {
         ease: 'back.out(1.7)'
     });
 
-    // Project link animation
     gsap.from(item.querySelector('.project-link'), {
         scrollTrigger: {
             trigger: item,
@@ -254,7 +249,6 @@ gsap.utils.toArray('.project-item').forEach((item, index) => {
         ease: 'power2.out'
     });
 
-    // Parallax effect for project visuals
     gsap.to(item.querySelector('.project-visual'), {
         scrollTrigger: {
             trigger: item,
@@ -266,7 +260,7 @@ gsap.utils.toArray('.project-item').forEach((item, index) => {
     });
 });
 
-// About Section Animation - Enhanced
+// About Section Animation - SIMPLE VERSION (NO STATS ANIMATION)
 gsap.from('.about-main', {
     scrollTrigger: {
         trigger: '.about',
@@ -279,101 +273,14 @@ gsap.from('.about-main', {
     ease: 'power3.out'
 });
 
-gsap.from('.about-intro', {
-    scrollTrigger: {
-        trigger: '.about',
-        start: 'top 75%',
-        toggleActions: 'play none none reverse'
-    },
-    y: 50,
-    opacity: 0,
-    duration: 0.8,
-    delay: 0.2,
-    ease: 'power2.out'
-});
+// NO GSAP ANIMATION FOR STATS - THEY STAY VISIBLE
 
-gsap.from('.about-text', {
-    scrollTrigger: {
-        trigger: '.about',
-        start: 'top 75%',
-        toggleActions: 'play none none reverse'
-    },
-    y: 30,
-    opacity: 0,
-    duration: 0.8,
-    stagger: 0.2,
-    delay: 0.4,
-    ease: 'power2.out'
-});
-
-gsap.from('.about-stats', {
-    scrollTrigger: {
-        trigger: '.about',
-        start: 'top 75%',
-        toggleActions: 'play none none reverse'
-    },
-    x: 100,
-    opacity: 0,
-    duration: 1,
-    ease: 'power3.out'
-});
-
-gsap.from('.stat-box', {
-    scrollTrigger: {
-        trigger: '.about-stats',
-        start: 'top 80%',
-        toggleActions: 'play none none reverse'
-    },
-    scale: 0.8,
-    opacity: 0,
-    duration: 0.8,
-    stagger: 0.2,
-    delay: 0.2,
-    ease: 'back.out(1.7)'
-});
-
-// Counter Animation for Stats
-const animateCounter = (element) => {
-    const target = parseInt(element.getAttribute('data-target'));
-    const duration = 2000;
-    const increment = target / (duration / 16);
-    let current = 0;
-
-    const updateCounter = () => {
-        current += increment;
-        if (current < target) {
-            element.textContent = Math.floor(current) + '+';
-            requestAnimationFrame(updateCounter);
-        } else {
-            element.textContent = target + '+';
-        }
-    };
-
-    updateCounter();
-};
-
-// Trigger counter animation when stats come into view
-ScrollTrigger.create({
-    trigger: '.about-stats',
-    start: 'top 75%',
-    onEnter: () => {
-        document.querySelectorAll('.stat-value').forEach(stat => {
-            if (!stat.classList.contains('animated')) {
-                stat.classList.add('animated');
-                animateCounter(stat);
-            }
-        });
-    }
-});
-
-// Skills Animation - FIXED VERSION
+// Skills Animation
 gsap.utils.toArray('.skill-item').forEach((item, index) => {
-    // Main skill item animation
     gsap.from(item, {
         scrollTrigger: {
             trigger: item,
             start: 'top 90%',
-            end: 'top 65%',
             toggleActions: 'play none none reverse'
         },
         x: -50,
@@ -382,7 +289,6 @@ gsap.utils.toArray('.skill-item').forEach((item, index) => {
         ease: 'power3.out'
     });
 
-    // Icon animation
     gsap.from(item.querySelector('.skill-icon-title i'), {
         scrollTrigger: {
             trigger: item,
@@ -396,7 +302,6 @@ gsap.utils.toArray('.skill-item').forEach((item, index) => {
         ease: 'back.out(1.7)'
     });
 
-    // Skill name animation
     gsap.from(item.querySelector('.skill-name'), {
         scrollTrigger: {
             trigger: item,
@@ -410,7 +315,6 @@ gsap.utils.toArray('.skill-item').forEach((item, index) => {
         ease: 'power2.out'
     });
 
-    // Skill info animation
     gsap.from(item.querySelector('.skill-info'), {
         scrollTrigger: {
             trigger: item,
@@ -424,7 +328,6 @@ gsap.utils.toArray('.skill-item').forEach((item, index) => {
         ease: 'power2.out'
     });
 
-    // Animate progress bars
     const progressBar = item.querySelector('.skill-progress-bar');
     if (progressBar) {
         const progress = progressBar.getAttribute('data-progress');
@@ -477,7 +380,7 @@ if (window.innerWidth > 768) {
     });
 }
 
-// Contact Animation - Enhanced
+// Contact Animation
 gsap.from('.contact-info', {
     scrollTrigger: {
         trigger: '.contact',
@@ -555,7 +458,6 @@ gsap.from('.social-heading', {
     ease: 'power2.out'
 });
 
-// Social items animation with bounce
 gsap.utils.toArray('.social-item').forEach((item, index) => {
     gsap.from(item, {
         scrollTrigger: {
@@ -612,7 +514,7 @@ gsap.from('footer', {
     ease: 'power3.out'
 });
 
-// Smooth Scroll with offset
+// Smooth Scroll
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
         e.preventDefault();
@@ -686,7 +588,6 @@ function createBackgroundCanvas() {
             particle.draw();
         });
 
-        // Draw connections
         particles.forEach((p1, i) => {
             particles.slice(i + 1).forEach(p2 => {
                 const dx = p1.x - p2.x;
@@ -715,7 +616,6 @@ function createBackgroundCanvas() {
     });
 }
 
-// Initialize background
 createBackgroundCanvas();
 
 // Parallax effect for hero shapes
@@ -733,7 +633,7 @@ gsap.utils.toArray('.hero-shape').forEach((shape, index) => {
     });
 });
 
-// Refresh ScrollTrigger on load and resize
+// Refresh ScrollTrigger
 window.addEventListener('load', () => {
     ScrollTrigger.refresh();
 });
@@ -742,11 +642,159 @@ window.addEventListener('resize', () => {
     ScrollTrigger.refresh();
 });
 
-// Smooth entry animation for the entire page
+// Smooth entry animation
 gsap.from('body', {
     opacity: 0,
     duration: 0.5,
     ease: 'power2.out'
 });
 
-console.log('🚀 Portfolio loaded with fixed GSAP animations!');
+console.log('🚀 Portfolio loaded - All 3 stats boxes visible!'); // ============================================
+// STATS ANIMATION - Counter + Glow + Movement
+// ============================================
+
+// Counter animation function
+function animateStatCounter(element, target) {
+    let current = 0;
+    const duration = 2000; // 2 seconds
+    const increment = target / (duration / 16);
+
+    const updateCounter = () => {
+        current += increment;
+        if (current < target) {
+            element.textContent = Math.ceil(current) + '+';
+            requestAnimationFrame(updateCounter);
+        } else {
+            element.textContent = target + '+';
+        }
+    };
+
+    updateCounter();
+}
+
+// Animate stats when they come into view
+ScrollTrigger.create({
+    trigger: '.about-stats',
+    start: 'top 80%',
+    once: true, // Only animate once
+    onEnter: () => {
+        // Counter animation
+        const stat1 = document.querySelector('.stat-box:nth-child(1) .stat-value');
+        const stat2 = document.querySelector('.stat-box:nth-child(2) .stat-value');
+        const stat3 = document.querySelector('.stat-box:nth-child(3) .stat-value');
+
+        if (stat1) animateStatCounter(stat1, 15);
+        if (stat2) animateStatCounter(stat2, 3);
+        if (stat3) animateStatCounter(stat3, 10);
+
+        // Animate each stat box with stagger
+        gsap.from('.stat-box', {
+            y: 50,
+            opacity: 0,
+            scale: 0.9,
+            duration: 0.8,
+            stagger: 0.2,
+            ease: 'back.out(1.7)',
+            clearProps: 'all' // Clear after animation
+        });
+
+        // Add glow pulse animation
+        gsap.to('.stat-box', {
+            boxShadow: '0 10px 40px rgba(0, 255, 136, 0.3)',
+            duration: 1.5,
+            stagger: 0.2,
+            ease: 'power2.inOut',
+            repeat: 1,
+            yoyo: true
+        });
+
+        // Icon rotation
+        gsap.from('.stat-icon', {
+            rotation: -180,
+            scale: 0,
+            duration: 1,
+            stagger: 0.2,
+            ease: 'elastic.out(1, 0.6)'
+        });
+    }
+});
+
+// Hover effect for stat boxes
+document.querySelectorAll('.stat-box').forEach((box, index) => {
+    box.addEventListener('mouseenter', () => {
+        gsap.to(box, {
+            scale: 1.05,
+            y: -10,
+            boxShadow: '0 20px 60px rgba(0, 255, 136, 0.4)',
+            duration: 0.3,
+            ease: 'power2.out'
+        });
+
+        // Rotate icon on hover
+        gsap.to(box.querySelector('.stat-icon'), {
+            rotation: 360,
+            scale: 1.2,
+            duration: 0.5,
+            ease: 'power2.out'
+        });
+
+        // Glow the value
+        gsap.to(box.querySelector('.stat-value'), {
+            textShadow: '0 0 20px rgba(0, 255, 136, 0.8)',
+            scale: 1.1,
+            duration: 0.3,
+            ease: 'power2.out'
+        });
+    });
+
+    box.addEventListener('mouseleave', () => {
+        gsap.to(box, {
+            scale: 1,
+            y: 0,
+            boxShadow: '0 0 0 rgba(0, 255, 136, 0)',
+            duration: 0.3,
+            ease: 'power2.out'
+        });
+
+        gsap.to(box.querySelector('.stat-icon'), {
+            rotation: 0,
+            scale: 1,
+            duration: 0.5,
+            ease: 'power2.out'
+        });
+
+        gsap.to(box.querySelector('.stat-value'), {
+            textShadow: '0 0 0 rgba(0, 255, 136, 0)',
+            scale: 1,
+            duration: 0.3,
+            ease: 'power2.out'
+        });
+    });
+});
+
+// Floating animation for stat boxes
+gsap.to('.stat-box:nth-child(1)', {
+    y: -10,
+    duration: 2,
+    repeat: -1,
+    yoyo: true,
+    ease: 'power1.inOut'
+});
+
+gsap.to('.stat-box:nth-child(2)', {
+    y: -10,
+    duration: 2.5,
+    repeat: -1,
+    yoyo: true,
+    ease: 'power1.inOut',
+    delay: 0.3
+});
+
+gsap.to('.stat-box:nth-child(3)', {
+    y: -10,
+    duration: 2.2,
+    repeat: -1,
+    yoyo: true,
+    ease: 'power1.inOut',
+    delay: 0.6
+});

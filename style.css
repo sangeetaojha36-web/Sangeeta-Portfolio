@@ -367,8 +367,8 @@ nav.scrolled {
 .nav-links a {
     color: var(--text-secondary);
     text-decoration: none;
-    font-size: 14px;
-    font-weight: 400;
+    font-size: 16px;
+    font-weight: 500;
     transition: all 0.3s ease;
     position: relative;
 }
@@ -842,9 +842,9 @@ nav.scrolled {
 }
 
 .project-desc {
-    font-size: 16px;
+    font-size: 18px;
     color: var(--text-secondary);
-    line-height: 1.7;
+    line-height: 1.8;
     margin-bottom: 25px;
 }
 
@@ -934,28 +934,6 @@ nav.scrolled {
 .about-intro strong {
     color: var(--accent);
     font-weight: 700;
-    position: relative;
-}
-
-.about-intro strong::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background: var(--accent);
-    animation: underlineGrow 2s ease infinite;
-}
-
-@keyframes underlineGrow {
-    0%,
-    100% {
-        transform: scaleX(1);
-    }
-    50% {
-        transform: scaleX(0.5);
-    }
 }
 
 .quote-icon {
@@ -990,29 +968,6 @@ nav.scrolled {
     background: var(--bg-secondary);
     border-radius: 10px;
     border-left: 3px solid var(--accent);
-    transition: all 0.4s ease;
-    position: relative;
-    overflow: hidden;
-}
-
-.stat-box::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.1), transparent);
-    transition: left 0.6s ease;
-}
-
-.stat-box:hover::before {
-    left: 100%;
-}
-
-.stat-box:hover {
-    transform: translateX(10px);
-    box-shadow: 0 10px 40px rgba(0, 255, 136, 0.2);
 }
 
 .stat-icon {
@@ -1037,6 +992,35 @@ nav.scrolled {
     color: var(--text-secondary);
     text-transform: uppercase;
     letter-spacing: 2px;
+}
+
+
+/* Responsive - About Section */
+
+@media (max-width: 1024px) {
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+    .about-stats {
+        min-height: auto !important;
+    }
+    .stat-box {
+        width: 100% !important;
+        display: block !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-stats {
+        gap: 30px !important;
+    }
+    .stat-box {
+        padding: 30px 25px !important;
+    }
+    .stat-value {
+        font-size: 42px !important;
+    }
 }
 
 
@@ -1095,9 +1079,9 @@ nav.scrolled {
 }
 
 .skill-info {
-    font-size: 16px;
+    font-size: 17px;
     color: var(--text-secondary);
-    line-height: 1.7;
+    line-height: 1.8;
     padding-left: 60px;
     margin-bottom: 20px;
 }
@@ -1464,4 +1448,110 @@ footer {
     .stat-value {
         font-size: 42px;
     }
+}
+
+
+/* EMERGENCY FIX - Force all stat boxes to show */
+
+.about-stats {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 30px !important;
+}
+
+.stat-box {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    position: relative !important;
+    transform: none !important;
+}
+
+.stat-box:nth-child(1),
+.stat-box:nth-child(2),
+.stat-box:nth-child(3) {
+    display: block !important;
+    opacity: 1 !important;
+    margin-bottom: 30px !important;
+}
+
+.stat-value {
+    color: #00ff88 !important;
+    font-size: 56px !important;
+}
+
+.stat-label {
+    color: #ffffff !important;
+}
+
+
+/* FORCE FIX - Show all 3 stat boxes */
+
+.about-stats {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 40px !important;
+    min-height: 600px !important;
+}
+
+.stat-box:nth-child(1),
+.stat-box:nth-child(2),
+.stat-box:nth-child(3) {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    position: relative !important;
+    margin-bottom: 20px !important;
+}
+
+
+/* Make sure third box is visible */
+
+.stat-box:last-child {
+    display: block !important;
+    opacity: 1 !important;
+    margin-bottom: 0 !important;
+}
+
+
+/* Enhanced stat box animations */
+
+.stat-box {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.stat-box::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(0, 255, 136, 0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.stat-box:hover::before {
+    opacity: 1;
+    animation: rotate 3s linear infinite;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.stat-value {
+    transition: all 0.3s ease;
+}
+
+.stat-icon {
+    transition: all 0.3s ease;
 }
