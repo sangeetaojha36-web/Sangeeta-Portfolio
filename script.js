@@ -797,4 +797,62 @@ gsap.to('.stat-box:nth-child(3)', {
     yoyo: true,
     ease: 'power1.inOut',
     delay: 0.6
+}); // ============================================
+// PROJECT VIDEO CONTROLS
+// ============================================
+
+// Load and control videos
+const projectVideos = document.querySelectorAll('.project-video');
+
+projectVideos.forEach(video => {
+    // Mark as loaded when video can play
+    video.addEventListener('loadeddata', () => {
+        video.classList.add('loaded');
+        console.log('Video loaded:', video.src);
+    });
+
+    // Handle video load errors - show icon fallback
+    video.addEventListener('error', () => {
+        console.log('Video failed to load:', video.src);
+        video.style.display = 'none';
+        const icon = video.parentElement.querySelector('.project-icon');
+        if (icon) {
+            icon.style.opacity = '1';
+        }
+    });
+
+    // Pause video when not in viewport (performance optimization)
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                video.play().catch(e => console.log('Video play failed:', e));
+            } else {
+                video.pause();
+            }
+        });
+    }, { threshold: 0.3 });
+
+    observer.observe(video);
+
+    // Click to pause/play (optional)
+    const projectVisual = video.closest('.project-visual');
+    if (projectVisual) {
+        projectVisual.addEventListener('click', (e) => {
+            // Don't trigger if clicking on project link
+            if (!e.target.closest('.project-link')) {
+                if (video.paused) {
+                    video.play();
+                } else {
+                    video.pause();
+                }
+            }
+        });
+    }
+});
+
+// Lazy load videos for better performance
+document.addEventListener('DOMContentLoaded', () => {
+    projectVideos.forEach(video => {
+        video.load();
+    });
 });

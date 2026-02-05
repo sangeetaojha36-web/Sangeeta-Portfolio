@@ -119,10 +119,14 @@
         </div>
 
         <div class="projects-container">
+            <!-- Project 1 - Food Express -->
             <div class="project-item" data-project="1">
                 <div class="project-number">01</div>
                 <div class="project-content">
                     <div class="project-visual">
+                        <video class="project-video" autoplay loop muted playsinline>
+                            <source src="food-express.mp4" type="video/mp4">
+                        </video>
                         <div class="project-icon">
                             <i class="fas fa-utensils"></i>
                         </div>
@@ -130,23 +134,28 @@
                     </div>
                     <div class="project-details">
                         <h3 class="project-name">Food Express</h3>
-                        <p class="project-desc">A modern food delivery platform with real-time order tracking and seamless user experience.</p>
+                        <p class="project-desc">A modern food delivery platform with real-time order tracking, restaurant management, and seamless user experience for ordering delicious meals.</p>
                         <div class="project-tech">
-                            <span><i class="fab fa-html5"></i> HTML/CSS</span>
+                            <span><i class="fab fa-html5"></i> HTML</span>
+                            <span><i class="fab fa-css3-alt"></i> CSS</span>
                             <span><i class="fab fa-js"></i> JavaScript</span>
                             <span><i class="fas fa-database"></i> Firebase</span>
                         </div>
-                        <a href="#" class="project-link">
+                        <a href="https://food-express-beta-neon.vercel.app/" target="_blank" class="project-link">
                             Explore Project <i class="fas fa-arrow-right"></i>
                         </a>
                     </div>
                 </div>
             </div>
 
+            <!-- Project 2 - MindSync AI -->
             <div class="project-item" data-project="2">
                 <div class="project-number">02</div>
                 <div class="project-content">
                     <div class="project-visual">
+                        <video class="project-video" autoplay loop muted playsinline>
+                            <source src="videos/mindsync-ai.mp4" type="video/mp4">
+                        </video>
                         <div class="project-icon">
                             <i class="fas fa-brain"></i>
                         </div>
@@ -154,23 +163,28 @@
                     </div>
                     <div class="project-details">
                         <h3 class="project-name">MindSync AI</h3>
-                        <p class="project-desc">AI-powered mental health chatbot providing personalized support and resources.</p>
+                        <p class="project-desc">AI-powered mental health chatbot providing personalized support, mindfulness resources, and emotional well-being guidance.</p>
                         <div class="project-tech">
                             <span><i class="fab fa-python"></i> Python</span>
                             <span><i class="fas fa-robot"></i> AI/ML</span>
                             <span><i class="fas fa-flask"></i> Flask</span>
+                            <span><i class="fas fa-database"></i> Database</span>
                         </div>
-                        <a href="#" class="project-link">
+                        <a href="#" target="_blank" class="project-link">
                             Explore Project <i class="fas fa-arrow-right"></i>
                         </a>
                     </div>
                 </div>
             </div>
 
+            <!-- Project 3 - Career Path Generator -->
             <div class="project-item" data-project="3">
                 <div class="project-number">03</div>
                 <div class="project-content">
                     <div class="project-visual">
+                        <video class="project-video" autoplay loop muted playsinline>
+                            <source src="career-path.mp4" type="video/mp4">
+                        </video>
                         <div class="project-icon">
                             <i class="fas fa-rocket"></i>
                         </div>
@@ -178,13 +192,43 @@
                     </div>
                     <div class="project-details">
                         <h3 class="project-name">Career Path Generator</h3>
-                        <p class="project-desc">AI-driven platform helping students discover personalized career paths.</p>
+                        <p class="project-desc">AI-driven platform helping students discover personalized career paths with tech domain recommendations based on their interests and skills.</p>
                         <div class="project-tech">
+                            <span><i class="fab fa-html5"></i> HTML</span>
+                            <span><i class="fab fa-css3-alt"></i> CSS</span>
                             <span><i class="fab fa-js"></i> JavaScript</span>
                             <span><i class="fas fa-robot"></i> AI</span>
-                            <span><i class="fab fa-react"></i> React</span>
                         </div>
-                        <a href="https://career-sync-ai-rho.vercel.app/" class="project-link">
+                        <a href="https://career-sync-ai-rho.vercel.app/" target="_blank" class="project-link">
+                            Explore Project <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4 - TaskVibe -->
+            <div class="project-item" data-project="4">
+                <div class="project-number">04</div>
+                <div class="project-content">
+                    <div class="project-visual">
+                        <video class="project-video" autoplay loop muted playsinline>
+                            <source src="task-vibe.mp4" type="video/mp4">
+                        </video>
+                        <div class="project-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="project-glow"></div>
+                    </div>
+                    <div class="project-details">
+                        <h3 class="project-name">TaskVibe</h3>
+                        <p class="project-desc">A modern task management application with intuitive interface for organizing, tracking, and managing your daily tasks efficiently.</p>
+                        <div class="project-tech">
+                            <span><i class="fab fa-html5"></i> HTML</span>
+                            <span><i class="fab fa-css3-alt"></i> CSS</span>
+                            <span><i class="fab fa-js"></i> JavaScript</span>
+                            <span><i class="fas fa-list-check"></i> LocalStorage</span>
+                        </div>
+                        <a href="https://task-vibe-brown.vercel.app/" target="_blank" class="project-link">
                             Explore Project <i class="fas fa-arrow-right"></i>
                         </a>
                     </div>
@@ -214,20 +258,20 @@
                 </p>
             </div>
 
-            <div class="about-stats">
+            <div class="about-stats" id="statsContainer">
                 <div class="stat-box">
                     <div class="stat-icon"><i class="fas fa-project-diagram"></i></div>
-                    <h3 class="stat-value">10+</h3>
+                    <h3 class="stat-value" data-target="15">0+</h3>
                     <p class="stat-label">Projects</p>
                 </div>
                 <div class="stat-box">
                     <div class="stat-icon"><i class="fas fa-calendar-alt"></i></div>
-                    <h3 class="stat-value">2+</h3>
+                    <h3 class="stat-value" data-target="3">0+</h3>
                     <p class="stat-label">Years</p>
                 </div>
                 <div class="stat-box">
                     <div class="stat-icon"><i class="fas fa-laptop-code"></i></div>
-                    <h3 class="stat-value">10+</h3>
+                    <h3 class="stat-value" data-target="10">0+</h3>
                     <p class="stat-label">Technologies</p>
                 </div>
             </div>
